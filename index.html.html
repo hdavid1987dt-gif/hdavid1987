@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICC Cognitive Service Job — Wireframe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange: #f8981d;
+      --action-blue: #0075e0;
+      --blue-50: #dcf4f9;
+      --blue-100: #99d9ff;
+      --blue-200: #1d98fa;
+      --blue-700: #00588f;
+      --blue-900: #06466f;
+      --success: #1f8b51;
+      --green-50: #d1f7e2;
+      --error: #eb5656;
+      --red-50: #ffe2e2;
+      --alert: #f4c009;
+      --yellow-50: #fff5ca;
+      --white: #ffffff;
+      --n50: #f3f8fb;
+      --n100: #e2ebf3;
+      --n200: #cddae8;
+      --n300: #acbfd6;
+      --n400: #8c93a6;
+      --n500: #6c7584;
+      --n600: #485769;
+      --n700: #3d454e;
+      --font: 'Roboto', sans-serif;
+    }
+    body { font-family: var(--font); font-size: 14px; color: var(--n700); background: var(--n50); display: flex; min-height: 100vh; }
+
+    /* WIREFRAME BADGE */
+    .wf-badge { position: fixed; top: 12px; right: 16px; background: var(--orange); color: white; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; padding: 3px 10px; border-radius: 3px; z-index: 9999; text-transform: uppercase; pointer-events: none; }
+
+    /* MAIN */
+    .main-wrapper { flex: 1; display: flex; flex-direction: column; min-height: 100vh; min-width: 0; }
+
+    /* TOPBAR */
+    .topbar { height: 48px; background: var(--white); border-bottom: 1px solid var(--n300); display: flex; align-items: center; padding: 0 20px; gap: 12px; position: sticky; top: 0; z-index: 90; }
+    .topbar-page-title { font-size: 16px; font-weight: 500; color: var(--n700); }
+
+    /* CONTENT */
+    .content { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* PAGE HEADER */
+    .page-header { display: flex; align-items: center; gap: 12px; }
+    .page-header h1 { font-size: 22px; font-weight: 500; color: var(--n700); line-height: 27px; }
+    .page-header-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+    /* STATS */
+    .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat-card { background: var(--white); border: 1px solid var(--n300); border-radius: 4px; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 110px; flex: 1; }
+    .stat-label { font-size: 11px; color: var(--n500); letter-spacing: 0.5px; text-transform: uppercase; }
+    .stat-value { font-size: 20px; font-weight: 500; color: var(--n700); line-height: 26px; }
+    .stat-card.s-total { border-top: 3px solid var(--action-blue); }
+    .stat-card.s-imported { border-top: 3px solid var(--success); }
+    .stat-card.s-importing { border-top: 3px solid var(--alert); }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 3px; font-family: var(--font); font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: background 0.15s; white-space: nowrap; }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .btn-primary { background: var(--action-blue); color: white; }
+    .btn-primary:hover { background: var(--blue-200); }
+    .btn-secondary { background: white; color: var(--action-blue); border-color: var(--action-blue); }
+    .btn-secondary:hover { background: var(--blue-50); }
+    .btn-tertiary { background: var(--n200); color: var(--n700); border-color: var(--n200); }
+    .btn-tertiary:hover { background: var(--n300); }
+    .btn-icon { padding: 5px 8px; border: 1px solid var(--n300); background: white; color: var(--n600); border-radius: 3px; }
+    .btn-icon:hover { background: var(--n100); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+
+    /* CARD */
+    .card { background: var(--white); border: 1px solid var(--n300); border-radius: 4px; }
+
+    /* TOOLBAR */
+    .toolbar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--n200); flex-wrap: wrap; justify-content: flex-end; }
+    .toolbar-left { display: flex; align-items: center; gap: 8px; flex: 1; flex-wrap: wrap; }
+    .toolbar-right { display: flex; align-items: center; gap: 6px; }
+
+    /* TABLE WRAPPER */
+    .table-outer { overflow-x: auto; }
+
+    /* TABLE */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+
+    /* COLUMN WIDTHS */
+    col.c-wsid   { width: 96px; }
+    col.c-wsname { width: 80px; }
+    col.c-jobid  { width: 96px; }
+    col.c-jaid   { width: 96px; }
+    col.c-name   { width: 310px; }
+    col.c-docid  { width: 200px; }
+    col.c-daid   { width: 96px; }
+    col.c-enrich { width: 260px; }
+    col.c-status { width: 100px; }
+    col.c-sub    { width: 136px; }
+    col.c-imp    { width: 136px; }
+    col.c-sysc   { width: 136px; }
+    col.c-sysb   { width: 130px; }
+
+    /* HEADER ROW */
+    thead tr.header-row { background: var(--n100); border-bottom: 1px solid var(--n300); }
+    thead th { padding: 0; vertical-align: bottom; position: relative; }
+    .th-inner { display: flex; flex-direction: column; }
+    .th-label { padding: 8px 10px 6px; font-size: 11px; font-weight: 700; color: var(--n600); letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; line-height: 16px; }
+    .th-label:hover { color: var(--action-blue); }
+    .th-label.sorted { color: var(--action-blue); }
+    .sort-icon { font-size: 9px; color: var(--n400); flex-shrink: 0; }
+    .th-label.sorted .sort-icon { color: var(--action-blue); }
+
+    /* COLUMN FILTER ROW */
+    .col-filter { padding: 0 6px 6px; }
+    .col-filter input {
+      width: 100%; border: 1px solid var(--n300); border-radius: 2px;
+      padding: 3px 6px; font-family: var(--font); font-size: 11px;
+      color: var(--n700); background: white; outline: none;
+      transition: border-color 0.15s;
+    }
+    .col-filter input:focus { border-color: var(--action-blue); box-shadow: 0 0 0 2px rgba(0,117,224,0.12); }
+    .col-filter input::placeholder { color: var(--n400); }
+    .col-filter input.active { border-color: var(--orange); background: #fffbf5; }
+
+    /* BODY */
+    tbody tr { border-bottom: 1px solid var(--n200); transition: background 0.1s; }
+    tbody tr:nth-child(even) { background: var(--n50); }
+    tbody tr:hover { background: var(--blue-50); }
+    tbody td { padding: 8px 10px; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    td.mono { font-family: monospace; font-size: 11px; color: var(--n500); }
+    td.name-col { font-size: 12px; }
+    td.name-col span { color: var(--blue-700); font-weight: 500; cursor: pointer; }
+    td.name-col span:hover { text-decoration: underline; }
+    td.enrich-col { font-size: 11px; color: var(--n600); white-space: normal; line-height: 15px; }
+
+    /* NAME HYPERLINK */
+    td.name-col a { color: var(--action-blue); text-decoration: none; font-weight: 500; font-size: 12px; }
+    td.name-col a:hover { text-decoration: underline; }
+
+    /* EMPTY STATE */
+    .empty-state { padding: 48px 20px; text-align: center; }
+    .empty-state svg { width: 40px; height: 40px; color: var(--n300); margin: 0 auto 12px; display: block; }
+    .empty-state p { font-size: 13px; color: var(--n500); }
+
+    /* PAGINATION BAR — Relativity style */
+    .pagination-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; border-top: 1px solid var(--n200);
+      font-size: 12px; color: var(--n600); flex-wrap: wrap; gap: 8px;
+    }
+    .pag-left { display: flex; align-items: center; gap: 10px; }
+    .pag-right { display: flex; align-items: center; gap: 4px; }
+    .pag-size-label { color: var(--n500); }
+    .pag-size-select {
+      border: 1px solid var(--n300); border-radius: 3px;
+      padding: 3px 22px 3px 6px; font-family: var(--font); font-size: 12px;
+      color: var(--n700); background: white; outline: none; cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%238c93a6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 6px center;
+    }
+    .pag-info { color: var(--n600); font-weight: 500; }
+    .pag-btn {
+      min-width: 28px; height: 28px; padding: 0 5px;
+      border: 1px solid var(--n300); background: white; border-radius: 3px;
+      font-family: var(--font); font-size: 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--n700); transition: background 0.12s;
+    }
+    .pag-btn:hover:not(:disabled) { background: var(--n100); }
+    .pag-btn:disabled { opacity: 0.4; cursor: default; }
+    .pag-btn.active { background: var(--action-blue); color: white; border-color: var(--action-blue); font-weight: 700; }
+    .pag-ellipsis { min-width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--n400); }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--n700); color: white; padding: 9px 18px; border-radius: 4px; font-size: 12px; z-index: 999; opacity: 0; pointer-events: none; transition: opacity .25s; white-space: nowrap; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .stats-row .stat-card { min-width: 90px; }
+      .search-wrap input { width: 160px; }
+      .detail-panel { width: 100vw; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wf-badge">Wireframe</div>
+
+<!-- MAIN -->
+<div class="main-wrapper" id="mainWrapper">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <span class="topbar-page-title">ICC Cognitive Service Job</span>
+    <div style="flex:1"></div>
+    <button class="btn btn-secondary btn-sm" onclick="showToast('Refreshing data…')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      Refresh
+    </button>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>ICC Cognitive Service Job</h1>
+      <span style="font-size:12px;color:var(--n500);margin-left:4px;margin-top:4px;">Instance Level</span>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card s-total">
+        <span class="stat-label">Total Records</span>
+        <span class="stat-value" id="statTotal">49</span>
+      </div>
+      <div class="stat-card s-imported">
+        <span class="stat-label">Imported</span>
+        <span class="stat-value" id="statImported">31</span>
+      </div>
+      <div class="stat-card s-importing">
+        <span class="stat-label">Importing</span>
+        <span class="stat-value" id="statImporting">18</span>
+      </div>
+      <div class="stat-card" style="border-top:3px solid var(--n300);">
+        <span class="stat-label">Filtered</span>
+        <span class="stat-value" id="statFiltered">49</span>
+      </div>
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="card">
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <span style="display:none;" id="selCount"></span>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-icon btn-sm" title="Clear all column filters" onclick="clearAllFilters()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Clear Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-outer">
+        <table id="mainTable">
+          <colgroup>
+            <col class="c-wsid">
+            <col class="c-wsname">
+            <col class="c-jobid">
+            <col class="c-jaid">
+            <col class="c-name">
+            <col class="c-docid">
+            <col class="c-daid">
+            <col class="c-enrich">
+            <col class="c-status">
+            <col class="c-sub">
+            <col class="c-imp">
+            <col class="c-sysc">
+            <col class="c-sysb">
+          </colgroup>
+          <thead>
+            <tr class="header-row">
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('workspaceId')">Workspace ID <span class="sort-icon" id="si-workspaceId">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="workspaceId" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('workspaceName')">Workspace Name <span class="sort-icon" id="si-workspaceName">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="workspaceName" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('jobId')">Job ID <span class="sort-icon" id="si-jobId">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="jobId" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('jobArtifactId')">Job Artifact ID <span class="sort-icon" id="si-jobArtifactId">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="jobArtifactId" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('name')">Name <span class="sort-icon" id="si-name">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="name" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('docIdentifier')">Document Identifier <span class="sort-icon" id="si-docIdentifier">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="docIdentifier" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('docArtifactId')">Doc Artifact ID <span class="sort-icon" id="si-docArtifactId">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="docArtifactId" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('enrichmentType')">Enrichment Type <span class="sort-icon" id="si-enrichmentType">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="enrichmentType" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('status')">Status <span class="sort-icon" id="si-status">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="status" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('submittedOn')">Submitted On <span class="sort-icon" id="si-submittedOn">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="submittedOn" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('importedOn')">Imported On <span class="sort-icon" id="si-importedOn">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="importedOn" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('systemCreatedOn')">System Created On <span class="sort-icon" id="si-systemCreatedOn">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="systemCreatedOn" oninput="colFilterInput(this)"></div>
+              </div></th>
+              <th><div class="th-inner">
+                <div class="th-label" onclick="sortBy('systemCreatedBy')">System Created By <span class="sort-icon" id="si-systemCreatedBy">↕</span></div>
+                <div class="col-filter"><input type="text" placeholder="Filter…" data-col="systemCreatedBy" oninput="colFilterInput(this)"></div>
+              </div></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination-bar">
+        <div class="pag-left">
+          <span class="pag-size-label">Records per page:</span>
+          <select class="pag-size-select" id="pagSizeSelect" onchange="onPageSizeChange()">
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="500">500</option>
+            <option value="1000">1000</option>
+          </select>
+          <span class="pag-info" id="pagInfo">1–10 of 49</span>
+        </div>
+        <div class="pag-right" id="pagControls"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────
+// MOCK HELPERS
+// ─────────────────────────────────────────────────────────
+function rand7() { return Math.floor(1000000 + Math.random() * 9000000); }
+
+const WS_NAMES = ['VEN','COL','PER','ARG','BRA','MEX','CHI','ECU','URU','PAR','BOL','PAN','CRI','DOM','HON','GUA','ELS','NIC','CUB','PRI'];
+
+// ─────────────────────────────────────────────────────────
+// RAW DATA FROM EXCEL (49 real rows)
+// Columns: workspaceId, workspaceName, jobId, jobArtifactId, name, docIdentifier, docArtifactId, enrichmentType, status, submittedOn, importedOn, systemCreatedOn, systemCreatedBy
+// ─────────────────────────────────────────────────────────
+const RAW = [
+  [null,null,null,null,'0a7f31e1-0153-4f1b-ba0d-73f9c1afdf6d','100Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:14 PM','03/18/2026 01:26 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'88e2c769-934d-487c-b1bb-deb9fade00c5','101Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:06 PM','03/17/2026 10:30 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'cbceaa40-7c9d-41fe-9687-ca4a380ef561','101LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/18/2026 05:30 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'1e8f39b3-d561-40c7-9d17-3c4b0ebe165f','100JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:07 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'aa5229dc-5f0c-4543-927b-498ed337f578','102LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:06 PM','03/18/2026 02:51 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'e371bc36-8053-477c-837a-b1551f95f4f9','103JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:07 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'57ddbe93-cef3-4ea4-81be-d57211c6f03f','103LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/17/2026 10:10 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'7b40a7b0-3a54-401f-bfc7-858743c684b2','105Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/18/2026 07:11 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'848285d9-6914-4aed-8c14-6a439b816fbd','104JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:06 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'0d9a7528-1b3a-452b-a8dc-4cf098158516','106Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/17/2026 10:54 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'492644c8-af26-406a-929e-f34cbc6f369a','105LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:06 PM','03/18/2026 03:16 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'b829ad0a-0bf5-49ea-b8ed-12b588197330','107JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:08 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'b931adb3-277d-40f6-a262-0d345b0634ed','112JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:07 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'09f572d9-f08e-4bf1-9ad8-2982db691d0e','0LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/18/2026 03:38 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'c7d8c704-4e33-4fae-94b4-5c9202c04520','108Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/17/2026 11:54 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'bb709316-172b-4c2c-98d3-6c530fa7c219','115Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:06 PM','03/17/2026 10:30 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'0ed5a640-2333-4633-8d77-ab1198b8a158','100LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/17/2026 10:07 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'7d1c4884-01eb-418b-a675-456e055deee1','10LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/18/2026 04:35 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'f12463ed-87b5-4279-8353-5b9f8b9f10e1','115JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:12 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'90f1515e-5a8a-4ec7-87f6-6d89440125e1','101JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:07 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'baf6ed3a-ccd7-4181-afb3-c5d11509c512','110JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:06 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'f2a7f534-9402-488a-b011-ac41bdf490bc','116JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:06 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'a5d60171-17f0-49d6-a4a6-b86581bda300','102Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 06:10 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'25ab34f5-59dc-45df-9397-f7da3fdfd595','111JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:12 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'92e9dc61-71e0-425c-ad1a-008a11e2a53a','116LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 11:10 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'0e13b570-da09-4d4b-b869-57b96ebeecb2','103Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:06 PM','03/17/2026 10:30 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'dc3e9ea9-e426-4976-9214-a5251229f0e7','111LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/18/2026 03:38 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'d24e11b2-bbc9-4474-bd57-e92ca4af6907','118JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:07 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'b8a9afca-0825-41e7-80e4-66af35b9366b','104Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:07 PM','03/18/2026 05:38 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'72ecd27e-4604-43d3-861e-bc3c9bc75dc9','113Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 05:57 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'80ee907d-bf68-4963-906c-210f8ab64d3b','118LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 11:21 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'20c4be52-5db6-4587-9578-235726c0c836','104LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 11:21 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'cd655aa5-5b8d-4758-83b6-ab917349441f','113JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:12 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'8c83a304-65e8-446e-b020-c668f83519fa','119LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 11:21 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'4eb9ec5c-bba9-4f5d-abe3-7e12b6eacc71','105JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:06 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'f6b13284-0137-44f9-8897-69bc99996497','114JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:06 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'1a069ff0-980f-48aa-ab2b-bebe5fe5face','11Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 06:10 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'d46a78e6-0007-4170-aef2-cae616b0e582','106JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:12 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'e81486f8-a9b3-4342-ad3c-7472c9be1df9','114LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 09:17 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'b029d621-b582-42b2-aeb3-e0de9e634a25','120Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/17/2026 11:42 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'011cdc7e-457f-431c-b3ef-7a8a9e1346f2','106LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:08 PM','03/18/2026 05:41 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'22b7f7fa-50de-4d7a-9c98-fd453fc12787','115LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 09:17 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'25dc6aef-88e8-4693-9a65-bcf989831530','120JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:12 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'21acfa6c-89d2-44c3-b221-3b06ca8b871f','108JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:06 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'f9fa1452-90d3-484b-ad65-87f104f65ba3','116Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/18/2026 06:10 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'d8f3a619-83d4-40f4-a285-c1474acb0139','122Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:12 PM','03/17/2026 11:42 PM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'21763a53-c3e4-4e82-8bd7-15f63f40ac0b','108LKITCHEN_0000107 TXT .txt',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:08 PM','03/18/2026 05:41 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'e4909dba-90d7-4a85-8bf4-c707c4ea729c','117Capture jpeg.JPG',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Imported','03/17/2026 10:08 PM','03/18/2026 09:12 AM','3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+  [null,null,null,null,'db7aa101-5e9d-454f-ad21-99e426dbf405','122JWOLFE_0000992.pdf',null,'Document/Image Enrichment; Date Extraction/ Title Generation; Record Type; Visible Text; Custom Prompt','Importing','03/17/2026 10:06 PM',null,'3/17/2026 10:05 PM GMT','Suavita, Daniel'],
+];
+
+// Build full dataset: fill nulls with mocked data
+const allData = RAW.map((r, i) => ({
+  _idx: i,
+  workspaceId:     r[0] != null ? String(r[0]) : String(rand7()),
+  workspaceName:   r[1] != null ? String(r[1]) : WS_NAMES[i % WS_NAMES.length],
+  jobId:           r[2] != null ? String(r[2]) : String(rand7()),
+  jobArtifactId:   r[3] != null ? String(r[3]) : String(rand7()),
+  name:            r[4] != null ? String(r[4]) : '—',
+  docIdentifier:   r[5] != null ? String(r[5]) : '—',
+  docArtifactId:   r[6] != null ? String(r[6]) : String(rand7()),
+  enrichmentType:  r[7] != null ? String(r[7]) : '—',
+  status:          r[8] != null ? String(r[8]) : '—',
+  submittedOn:     r[9] != null ? String(r[9]) : '—',
+  importedOn:      r[10] != null ? String(r[10]) : '—',
+  systemCreatedOn: r[11] != null ? String(r[11]) : '—',
+  systemCreatedBy: r[12] != null ? String(r[12]) : '—',
+}));
+
+// ─────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────
+let filtered    = [...allData];
+let currentPage = 1;
+let pageSize    = 10;
+let sortCol     = null;
+let sortAsc     = true;
+let selected    = new Set();
+let colFilters  = {};   // { colKey: 'filterText', … }
+
+// ─────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────
+window.onload = function() {
+  applyFilters();
+};
+
+// ─────────────────────────────────────────────────────────
+// COLUMN FILTER INPUT HANDLER
+// ─────────────────────────────────────────────────────────
+function colFilterInput(el) {
+  const col = el.dataset.col;
+  const val = el.value.trim();
+  if (val) {
+    colFilters[col] = val;
+    el.classList.add('active');
+  } else {
+    delete colFilters[col];
+    el.classList.remove('active');
+  }
+  applyFilters();
+}
+
+function clearAllFilters() {
+  colFilters = {};
+  document.querySelectorAll('.col-filter input').forEach(i => { i.value = ''; i.classList.remove('active'); });
+  applyFilters();
+  showToast('All filters cleared');
+}
+
+// ─────────────────────────────────────────────────────────
+// FILTER + SORT
+// ─────────────────────────────────────────────────────────
+function applyFilters() {
+  filtered = allData.filter(r => {
+    // Per-column filters only
+    for (const [col, val] of Object.entries(colFilters)) {
+      const cell = String(r[col] || '').toLowerCase();
+      if (!cell.includes(val.toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  if (sortCol) doSort();
+  currentPage = 1;
+  selected.clear();
+  updateStats();
+  renderTable();
+}
+
+function doSort() {
+  filtered.sort((a, b) => {
+    let va = String(a[sortCol]||''), vb = String(b[sortCol]||'');
+    return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+  });
+}
+
+function sortBy(col) {
+  if (sortCol === col) { sortAsc = !sortAsc; } else { sortCol = col; sortAsc = true; }
+  // Reset all sort icons
+  document.querySelectorAll('.sort-icon').forEach(el => el.textContent = '↕');
+  document.querySelectorAll('.th-label').forEach(el => el.classList.remove('sorted'));
+  // Set active
+  const si = document.getElementById('si-' + col);
+  if (si) { si.textContent = sortAsc ? '↑' : '↓'; si.closest('.th-label').classList.add('sorted'); }
+  doSort();
+  renderTable();
+}
+
+// ─────────────────────────────────────────────────────────
+// STATS UPDATE
+// ─────────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('statTotal').textContent    = allData.length;
+  document.getElementById('statImported').textContent  = allData.filter(r=>r.status==='Imported').length;
+  document.getElementById('statImporting').textContent = allData.filter(r=>r.status==='Importing').length;
+  document.getElementById('statFiltered').textContent  = filtered.length;
+}
+
+// ─────────────────────────────────────────────────────────
+// RENDER TABLE
+// ─────────────────────────────────────────────────────────
+function renderTable() {
+  const tbody = document.getElementById('tableBody');
+  const start = (currentPage - 1) * pageSize;
+  const end   = Math.min(start + pageSize, filtered.length);
+  const page  = filtered.slice(start, end);
+
+  if (page.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="13"><div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <p>No records match the current filters.<br>Try adjusting your search criteria or <a href="#" onclick="clearAllFilters();return false;" style="color:var(--action-blue)">clear all filters</a>.</p>
+    </div></td></tr>`;
+    renderPagination(0);
+    updateSelCount();
+    return;
+  }
+
+  tbody.innerHTML = page.map(r => {
+    const isSel = selected.has(r._idx);
+    return `<tr class="${isSel?'selected':''}">
+      <td class="mono">${r.workspaceId}</td>
+      <td style="font-size:12.5px;">${r.workspaceName}</td>
+      <td class="mono">${r.jobId}</td>
+      <td class="mono">${r.jobArtifactId}</td>
+      <td class="name-col"><a href="https://nserio.relativity.one/Relativity/RelativityInternal.aspx?AppID=12034059&ArtifactTypeID=1000132&ArtifactID=2448929&Mode=Forms&FormMode=view&LayoutID=2448928&SelectedTab=null" target="_blank" title="${r.name}">${r.name}</a></td>
+      <td style="font-size:11.5px;color:var(--n600);" title="${r.docIdentifier}">${r.docIdentifier}</td>
+      <td class="mono">${r.docArtifactId}</td>
+      <td class="enrich-col" title="${r.enrichmentType}">${r.enrichmentType}</td>
+      <td style="font-size:12.5px;color:var(--n700);">${r.status}</td>
+      <td style="font-size:11px;color:var(--n600);">${r.submittedOn}</td>
+      <td style="font-size:11px;color:var(--n600);">${r.importedOn !== '—' ? r.importedOn : '<span style="color:var(--n300)">—</span>'}</td>
+      <td style="font-size:11px;color:var(--n600);">${r.systemCreatedOn}</td>
+      <td style="font-size:12px;">${r.systemCreatedBy}</td>
+    </tr>`;
+  }).join('');
+
+  renderPagination(filtered.length);
+  updateSelCount();
+}
+
+// ─────────────────────────────────────────────────────────
+// PAGINATION
+// ─────────────────────────────────────────────────────────
+function renderPagination(total) {
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const start = total === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+  const end   = Math.min(currentPage * pageSize, total);
+  document.getElementById('pagInfo').textContent = total === 0 ? '0 records' : `${start}–${end} of ${total}`;
+
+  const ctrl = document.getElementById('pagControls');
+  if (totalPages <= 1) { ctrl.innerHTML = ''; return; }
+
+  const pages = getPageRange(currentPage, totalPages);
+  let html = `<button class="pag-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+  pages.forEach(p => {
+    if (p === '…') html += `<span class="pag-ellipsis">…</span>`;
+    else html += `<button class="pag-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+  });
+  html += `<button class="pag-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
+  ctrl.innerHTML = html;
+}
+
+function getPageRange(cur, total) {
+  if (total <= 7) return Array.from({length:total},(_,i)=>i+1);
+  if (cur <= 4)   return [1,2,3,4,5,'…',total];
+  if (cur >= total-3) return [1,'…',total-4,total-3,total-2,total-1,total];
+  return [1,'…',cur-1,cur,cur+1,'…',total];
+}
+
+function goPage(p) {
+  const total = Math.ceil(filtered.length / pageSize);
+  if (p < 1 || p > total) return;
+  currentPage = p;
+  renderTable();
+}
+
+function onPageSizeChange() {
+  pageSize = parseInt(document.getElementById('pagSizeSelect').value);
+  currentPage = 1;
+  renderTable();
+}
+
+// ─────────────────────────────────────────────────────────
+// SELECTION (reserved for future use)
+// ─────────────────────────────────────────────────────────
+function toggleRow(idx, cb) {}
+function toggleSelAll(cb) {}
+function updateSelCount() {}
+
+// ─────────────────────────────────────────────────────────
+// DETAIL PANEL
+// ─────────────────────────────────────────────────────────
+// TOAST
+// ─────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
